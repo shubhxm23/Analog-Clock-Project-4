@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #1e1e2f;
+}
+
+.container {
+    position: relative;
+}
+
+.clock {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #2c2c3c, #1e1e2f);
+    border: 6px solid #ffffff33;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Tick Marks */
+.marks {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.marks span {
+    position: absolute;
+    width: 2px;
+    height: 15px; /* Tick length */
+    background: rgba(255, 255, 255, 0.37);
+    top: -2%;
+    left: 50%;
+    transform-origin: center 175px; /* Clock radius */
+}
+
+/* Clock Hands */
+.hand {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hand i {
+    position: absolute;
+    width: 3px;
+    height: var(--h);
+    border-radius: 3px;
+    background: var(--clr);
+    box-shadow: 0 0 4px rgba(255,255,255,0.4);
+}
+
+/* Numbers */
+span {
+    position: absolute;
+    transform: rotate(calc(30deg * var(--i)));
+    inset: 14px;
+    text-align: center;
+}
+
+.clock span b {
+    transform: rotate(calc(-30deg * var(--i)));
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffffaa;
+}
+
+/* Center Dot */
+.clock::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
